@@ -1,0 +1,62 @@
+{
+  "name": "edutrack-backend-node",
+  "version": "1.0.0",
+  "description": "EduTrack API en Node.js/Express: alerta temprana de riesgo académico (mismo contrato que edutrack-backend).",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node scripts/seed.js",
+    "test": "jest --coverage",
+    "lint": "eslint ."
+  },
+  "keywords": [
+    "edutrack",
+    "express",
+    "api"
+  ],
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "3.0.2",
+    "cors": "2.8.5",
+    "csv-parse": "5.6.0",
+    "dotenv": "16.6.1",
+    "exceljs": "4.4.0",
+    "express": "4.21.2",
+    "helmet": "8.1.0",
+    "jsonwebtoken": "9.0.2",
+    "multer": "2.0.2",
+    "mysql2": "3.14.1",
+    "pdfkit": "0.17.1",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.32.0",
+    "eslint": "9.32.0",
+    "globals": "16.3.0",
+    "jest": "30.0.5",
+    "supertest": "7.1.4"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/tests/**/*.test.js"
+    ],
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/server.js"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "lines": 70,
+        "statements": 70,
+        "functions": 70,
+        "branches": 60
+      }
+    }
+  },
+  "license": "UNLICENSED"
+}
