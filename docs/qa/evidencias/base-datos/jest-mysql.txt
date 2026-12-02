@@ -1,0 +1,9 @@
+PASS tests/ingesta.test.js (48.612 s)
+PASS tests/estudiantes.test.js (34.955 s)
+PASS tests/riesgo.test.js (26.09 s)
+PASS tests/academico.test.js (19.054 s)
+PASS tests/auth.test.js (26.868 s)
+PASS tests/tutoria.test.js (14.803 s)
+PASS tests/unidades.test.js
+Test Suites: 7 passed, 7 total
+Tests:       81 passed, 81 total
