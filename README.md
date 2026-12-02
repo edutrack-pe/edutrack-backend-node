@@ -1,11 +1,11 @@
 # edutrack-backend-node
 
-API REST de **EduTrack** (alerta temprana del riesgo de desaprobación y deserción escolar) reescrita en **Node.js + Express**.
-Expone **el mismo contrato** que [`edutrack-backend`](https://github.com/edutrack-pe/edutrack-backend) (Python/FastAPI): las mismas
-37 rutas bajo `/api` más `GET /health`, con los mismos cuerpos, códigos de estado y mensajes. Así, `edutrack-frontend` y
-`edutrack-ml` funcionan sin ningún cambio.
+API REST de gestión de **EduTrack** (alerta temprana del riesgo de desaprobación y deserción escolar) en
+**Node.js + Express**: es el backend oficial del proyecto. Reemplaza al prototipo inicial en Python/FastAPI con el mismo
+contrato: 37 rutas bajo `/api` más `GET /health`, con los mismos cuerpos, códigos de estado y mensajes. Así,
+`edutrack-frontend` y `edutrack-ml` funcionan sin ningún cambio.
 
-**Stack:** Node.js 24 · Express 4 · MySQL 8 (`mysql2`) o SQLite (`node:sqlite`) · JWT (HS256) + RBAC · bcrypt · zod · PDFKit · ExcelJS · Jest + Supertest
+**Stack:** Node.js 24 · Express 4 · MySQL 8 (`mysql2`) o SQLite (`node:sqlite`) · JWT (HS256) + RBAC · bcrypt (pool de hilos) · zod 4 · PDFKit · ExcelJS · Jest + Supertest · Locust
 
 ```mermaid
 flowchart LR
@@ -104,11 +104,15 @@ npm test                                            # Jest + Supertest sobre SQL
 TEST_DATABASE_URL=mysql://root:clave@127.0.0.1:3306/edutrack_test npx jest --runInBand --coverage=false
 ```
 
-Las pruebas portan los escenarios de `edutrack-backend/tests` (HU01–HU07, RF-02, RF-08 a RF-11, ingesta) y usan un
-cliente ML falso; no llaman a servicios externos. El CI (`.github/workflows/ci.yml`) ejecuta lint, pruebas con cobertura
-y la suite completa contra un MySQL 8.0 efímero. No hay ningún flujo de despliegue en este repositorio.
+83 pruebas (HU01–HU11, RF-01 a RF-11 e ingesta) con un cliente ML simulado; no llaman a servicios externos. El CI
+(`.github/workflows/ci.yml`) ejecuta lint, pruebas con cobertura y la suite completa contra un MySQL 8.0 efímero.
+No hay ningún flujo de despliegue en este repositorio.
 
-## Diferencias con el backend Python
+**Evidencia de QA:** [`docs/qa/`](docs/qa) — plan de pruebas, matriz de trazabilidad, ejecución (83/83, cobertura 93,99 %,
+E2E integral 10/10), rendimiento con Locust (p95 agregado 240 ms), seguridad (0 vulnerabilidades en producción) y defectos.
+Archivos de ejemplo para la carga masiva en [`docs/ejemplos-carga/`](docs/ejemplos-carga).
+
+## Diferencias con el prototipo en Python (FastAPI)
 
 - **Migraciones:** no usa Alembic; el esquema se crea con `CREATE TABLE IF NOT EXISTS` al arrancar. Sobre una base ya
   creada por el backend Python no altera columnas existentes.
