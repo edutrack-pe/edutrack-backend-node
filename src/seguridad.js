@@ -1,7 +1,7 @@
 "use strict";
 /** Autenticación JWT (HS256), contraseñas con bcrypt y RBAC por rol. */
-const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const bcrypt = require("./servicios/bcrypt-pool"); // bcrypt fuera del hilo principal (DN-01)
 const { HttpError } = require("./errores");
 
 const ROLES = ["director", "docente", "tutor", "padre", "analista"];

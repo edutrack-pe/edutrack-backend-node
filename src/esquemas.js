@@ -48,7 +48,7 @@ const vacio = (v) => v === undefined || v === null || (typeof v === "string" && 
 const NotaUpdate = z.object({
   valor: z.any()
     .refine((v) => !vacio(v), { message: MSG_PROMEDIO })
-    .pipe(z.preprocess(aNumero, z.number().finite().gte(0).lte(20))),
+    .pipe(z.preprocess(aNumero, z.number().gte(0).lte(20))),
 });
 
 const ConductaIn = z.object({
@@ -100,7 +100,7 @@ const umbral = () => z.any()
   .superRefine((n, ctx) => {
     if (typeof n !== "number" || Number.isNaN(n) || n < 0 || n > 1) {
       // fatal: si un umbral es inválido no se evalúa la regla amarillo < rojo (como el validador de Pydantic).
-      ctx.addIssue({ code: "custom", message: MSG_UMBRAL, fatal: true });
+      ctx.addIssue({ code: "custom", message: MSG_UMBRAL, continue: false });
     }
   });
 

@@ -7,25 +7,26 @@ const { z } = require("zod");
 const { errorValidacion } = require("./errores");
 const { esFechaValida } = require("./fechas");
 
-z.setErrorMap((issue, ctx) => {
-  switch (issue.code) {
-    case "invalid_type":
-      return { message: issue.received === "undefined" ? "Este campo es obligatorio" : "Tipo de dato inválido" };
-    case "too_small":
-      if (issue.type === "string") return { message: `Debe tener al menos ${issue.minimum} caracteres` };
-      return { message: `Debe ser mayor ${issue.inclusive ? "o igual " : ""}que ${issue.minimum}` };
-    case "too_big":
-      if (issue.type === "string") return { message: `Debe tener como máximo ${issue.maximum} caracteres` };
-      return { message: `Debe ser menor ${issue.inclusive ? "o igual " : ""}que ${issue.maximum}` };
-    case "invalid_string":
-      return { message: "Formato inválido" };
-    case "invalid_enum_value":
-      return { message: `Valor no permitido. Use: ${issue.options.join(", ")}` };
-    case "invalid_literal":
-      return { message: "Valor no permitido" };
-    default:
-      return { message: ctx.defaultError };
-  }
+// Mensajes en español para los errores de zod 4 (los mensajes propios de cada esquema tienen prioridad).
+z.config({
+  customError: (issue) => {
+    switch (issue.code) {
+      case "invalid_type":
+        return issue.input === undefined ? "Este campo es obligatorio" : "Tipo de dato inválido";
+      case "too_small":
+        if (issue.origin === "string") return `Debe tener al menos ${issue.minimum} caracteres`;
+        return `Debe ser mayor ${issue.inclusive ? "o igual " : ""}que ${issue.minimum}`;
+      case "too_big":
+        if (issue.origin === "string") return `Debe tener como máximo ${issue.maximum} caracteres`;
+        return `Debe ser menor ${issue.inclusive ? "o igual " : ""}que ${issue.maximum}`;
+      case "invalid_format":
+        return "Formato inválido";
+      case "invalid_value":
+        return `Valor no permitido. Use: ${issue.values.join(", ")}`;
+      default:
+        return undefined;
+    }
+  },
 });
 
 const vacio = (v) => v === undefined || v === null;
@@ -41,7 +42,7 @@ function conRango(numero, { min, max } = {}) {
 const entero = (rango) => z.preprocess((v) => {
   if (typeof v === "string" && /^\s*-?\d+\s*$/.test(v)) return Number(v);
   return v;
-}, conRango(z.number().int({ message: "Debe ser un número entero" }), rango));
+}, conRango(z.number().int("Debe ser un número entero"), rango));
 
 const aNumero = (v) => {
   if (typeof v === "string" && v.trim() !== "" && !Number.isNaN(Number(v))) return Number(v);
@@ -49,7 +50,7 @@ const aNumero = (v) => {
 };
 
 /** Decimal (acepta "14.5"). */
-const decimal = (rango) => z.preprocess(aNumero, conRango(z.number().finite(), rango));
+const decimal = (rango) => z.preprocess(aNumero, conRango(z.number(), rango)); // zod 4 ya rechaza Infinity
 
 const VERDADERO = new Set(["true", "1", "yes", "on", "t", "y"]);
 const FALSO = new Set(["false", "0", "no", "off", "f", "n"]);

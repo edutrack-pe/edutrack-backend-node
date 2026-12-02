@@ -1,0 +1,12 @@
+Running 10 tests using 1 worker
+  ok  1 [integral] › e2e-integral\integral.spec.ts:47:1 › Escenario 1 · HU01: autenticación, sesión y control de acceso (13.2s)
+  ok  2 [integral] › e2e-integral\integral.spec.ts:63:1 › Escenario 2 · HU02: registrar, editar y persistir un estudiante (9.0s)
+  ok  3 [integral] › e2e-integral\integral.spec.ts:99:1 › Escenario 4a · HU04: sin notas del bimestre no se predice (478ms)
+  ok  4 [integral] › e2e-integral\integral.spec.ts:106:1 › Escenario 3 · HU03: carga transaccional de notas (CSV) (4.8s)
+  ok  5 [integral] › e2e-integral\integral.spec.ts:138:1 › Escenario 4b · HU04: predicción con el Random Forest real (5.0s)
+  ok  6 [integral] › e2e-integral\integral.spec.ts:158:1 › Escenario 5 · HU05: dashboard consistente con filtros (6.6s)
+  ok  7 [integral] › e2e-integral\integral.spec.ts:179:1 › Escenario 6 · HU06: alertas al tutor del aula, sin fugas a otros tutores (4.6s)
+  ok  8 [integral] › e2e-integral\integral.spec.ts:196:1 › Escenario 7 · HU07: portal familiar con recomendaciones y aislamiento (3.8s)
+  ok  9 [integral] › e2e-integral\integral.spec.ts:210:1 › Escenario 8 · RF-11: tareas del hijo, entrega registrada por el docente y avisos de 8 días (12.0s)
+  ok 10 [integral] › e2e-integral\integral.spec.ts:255:1 › Escenario 9 · RF-08, RF-09 y RF-10: mensajes de validación y reporte bimestral (5.4s)
+  10 passed (1.2m)

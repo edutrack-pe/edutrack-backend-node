@@ -89,6 +89,22 @@ describe("cliente de edutrack-ml", () => {
   });
 });
 
+describe("pool de bcrypt (DN-01)", () => {
+  const pool = require("../src/servicios/bcrypt-pool");
+  const bcryptjs = require("bcryptjs");
+
+  test("hashes compatibles con bcrypt y verificaciones en paralelo", async () => {
+    const hash = await pool.hash("clave-segura-1", 4);
+    expect(bcryptjs.compareSync("clave-segura-1", hash)).toBe(true);
+    const resultados = await Promise.all(
+      Array.from({ length: pool.TAMANO * 3 }, (_, i) => pool.compare(i % 2 ? "clave-segura-1" : "otra", hash)));
+    expect(resultados).toEqual(resultados.map((_, i) => i % 2 === 1));
+  });
+  test("un error dentro del hilo rechaza la promesa", async () => {
+    await expect(pool.compare(123, "no-es-un-hash")).rejects.toThrow();
+  });
+});
+
 describe("pautas", () => {
   test("una pauta por factor y una genérica si no hay factores", () => {
     const pautas = generarPautas(["promedio", "inasistencias"], "rojo");
